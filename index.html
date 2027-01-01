@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dawn SMP: Minecraft-Survival-Server</title>
+<meta name="description" content="Minecraft-SMP mit Quests, Skills, Tokens und PvP zum An- und Ausschalten. Den Zugang bekommst du über den Discord.">
+<link rel="canonical" href="https://dawnsmp.de/">
+<meta name="theme-color" content="#47207a">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Dawn SMP"><meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://dawnsmp.de/"><meta property="og:title" content="Dawn SMP: Minecraft-Survival-Server"><meta property="og:description" content="Minecraft-SMP mit Quests, Skills, Tokens und PvP zum An- und Ausschalten. Den Zugang bekommst du über den Discord.">
+<meta property="og:image" content="https://dawnsmp.de/bild/vorschau.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Logo von Dawn SMP vor einer Blockwelt im Sonnenaufgang">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="bild/tab-32.png" sizes="32x32"><link rel="icon" href="bild/tab-192.png" sizes="192x192"><link rel="apple-touch-icon" href="bild/tab-180.png">
+<link rel="preload" href="schrift/tektur.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schrift/rubik.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Idee: Oben geht die Sonne auf, dann kommt die Nacht, und am Ende wird es über dem Dorf wieder hell. */
+:root{color-scheme:dark;--nacht:#1b0929;--pflaume:#2d1145;--lila:#47207a;--pink:#ff7db4;--rot:#ad1a3a;--orange:#ff8a35;--gelb:#ffcf4a;--creme:#fff2e3;--disp:Tektur,"Arial Black",sans-serif}
+@font-face{font-family:Rubik;src:url(schrift/rubik.woff2) format("woff2");font-weight:300 900;font-display:swap}@font-face{font-family:Tektur;src:url(schrift/tektur.woff2) format("woff2");font-weight:400 900;font-display:swap}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--nacht)}
+body{margin:0;background:var(--nacht);color:var(--creme);font:400 17px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--disp);font-weight:800;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(33px,4.6vw,56px)}h3{font-size:clamp(28px,3.2vw,40px)}p{margin:0;max-width:60ch;text-wrap:pretty}
+img{display:block;max-width:100%}a{color:inherit}:focus-visible{outline:3px solid var(--creme);outline-offset:3px}
+.in{width:min(1240px,100% - 2*max(5vw,18px));margin-inline:auto}
+.vx,.btn{--e:5px;clip-path:polygon(0 calc(var(--e)*2),var(--e) calc(var(--e)*2),var(--e) var(--e),calc(var(--e)*2) var(--e),calc(var(--e)*2) 0,calc(100% - var(--e)*2) 0,calc(100% - var(--e)*2) var(--e),calc(100% - var(--e)) var(--e),calc(100% - var(--e)) calc(var(--e)*2),100% calc(var(--e)*2),100% calc(100% - var(--e)*2),calc(100% - var(--e)) calc(100% - var(--e)*2),calc(100% - var(--e)) calc(100% - var(--e)),calc(100% - var(--e)*2) calc(100% - var(--e)),calc(100% - var(--e)*2) 100%,calc(var(--e)*2) 100%,calc(var(--e)*2) calc(100% - var(--e)),var(--e) calc(100% - var(--e)),var(--e) calc(100% - var(--e)*2),0 calc(100% - var(--e)*2))}
+.btn{--e:4px;--u:#d98a22;--o:#ffe8a0;display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:3px 28px 9px;font:800 18px/1 var(--disp);text-decoration:none;border:0;cursor:pointer;color:var(--nacht);background:var(--gelb);box-shadow:inset 0 -7px var(--u),inset 0 3px var(--o);transition:filter .15s}
+.btn:hover{filter:brightness(1.08)}.btn:active{padding:8px 28px 4px;box-shadow:inset 0 -2px var(--u),inset 0 3px var(--o)}.btn:focus-visible{outline:3px solid currentColor;outline-offset:-9px}
+.btn.zwei{--u:#1f0a35;--o:#7d49b8;background:#4a2280;color:var(--creme)}
+.row{display:flex;flex-wrap:wrap;gap:14px}
+.kante{position:absolute;inset:auto 0 -1px;height:72px;background:var(--n);pointer-events:none;-webkit-mask:var(--k) repeat-x 50% 100%/1440px 72px;mask:var(--k) repeat-x 50% 100%/1440px 72px;--k:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 72'%3E%3Cpath d='M0 72V24H24V36H48V24H72V24H96V36H120V48H144V48H168V36H192V36H216V36H240V48H264V48H288V36H312V36H336V24H360V36H384V36H408V36H432V48H456V36H480V36H504V48H528V48H552V36H576V36H600V24H624V36H648V36H672V36H696V48H720V60H744V60H768V60H792V48H816V48H840V60H864V60H888V60H912V48H936V48H960V48H984V60H1008V60H1032V60H1056V60H1080V60H1104V60H1128V60H1152V48H1176V36H1200V36H1224V36H1248V36H1272V48H1296V48H1320V48H1344V60H1368V60H1392V60H1416V24H1440V72z'/%3E%3C/svg%3E")}
+.kante.oben{inset:-1px 0 auto;transform:scaleY(-1)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.kopf{position:fixed;inset:0 0 auto;z-index:20;transition:background .25s}
+.kopf.an{background:#1b0929b8;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.kopf.auf{background:#1b0929f7}
+.kopf .in{display:flex;align-items:center;gap:30px;min-height:76px;font-weight:500}
+.kopf a:not(.btn){text-decoration:none;min-height:44px;display:flex;align-items:center}
+.marke{margin-right:auto;transition:opacity .25s,visibility .25s}.kopf.ohne:not(.auf) .marke{opacity:0;visibility:hidden}.marke img{width:102px;height:auto}
+.kopf nav{display:flex;gap:28px}.kopf nav a:hover{color:var(--gelb)}
+.kopf .btn{min-height:46px;padding:2px 20px 7px;font-size:16px}.kopf .btn:active{padding:6px 20px 3px}
+#mbtn{display:none}
+@media(max-width:820px){#mbtn{display:inline-flex}.kopf .in{gap:10px;min-height:0;padding-block:11px;flex-wrap:wrap}.kopf nav{display:none;order:9;width:100%;flex-direction:column;gap:0;padding-bottom:8px;font:800 24px/1 var(--disp)}.kopf.auf nav{display:flex}.kopf nav a{min-height:52px!important}}
+@media(max-width:400px){.kopf .btn{padding-inline:15px}}
+
+.start{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden}
+.kino{position:absolute;inset:0;overflow:hidden;background:linear-gradient(#1a0a33,#5a1a66 45%,#b34a5e 66%,#2a1030 72%)}
+.welt,.welt canvas,.welt picture img{position:absolute;inset:0;width:100%;height:100%}
+.welt picture img{object-fit:cover;object-position:72% 85%;transform:scale(1.03);transform-origin:72% 85%}
+.hell img{opacity:0}.statisch .hell img{opacity:1;transition:opacity 5s .4s}
+.teil{position:absolute;left:0;top:0;max-width:none;visibility:hidden;will-change:transform}
+.kino::before{content:"";position:absolute;inset:0 0 14%;z-index:1;background:linear-gradient(90deg,#1b0929b0,#1b092900 56%);-webkit-mask:linear-gradient(#000 62%,#0000);mask:linear-gradient(#000 62%,#0000);pointer-events:none}
+.kino::after{content:"";position:absolute;inset:auto 0 0;height:15%;z-index:1;background:linear-gradient(#1b092900,#1b0929b3 70%,#1b0929);pointer-events:none}
+.titel{position:absolute;inset:0;z-index:2;display:grid;align-content:center;padding:76px 0 21vh}
+h1 img{width:min(46vw,max(610px,30vw),74vh);height:auto;margin-left:-14px;filter:drop-shadow(0 16px 26px #1b092980)}
+.titel p{font-size:clamp(18px,1.6vw,22px);line-height:1.45;max-width:26em;margin:20px 0 26px;font-weight:500;text-shadow:0 1px 14px #1b0929b3}
+@media(max-aspect-ratio:23/20){
+ .welt picture img{object-position:50% 45%;transform-origin:50% 45%}
+ .kino::before{inset:0;background:linear-gradient(#1b09298c,#1b092900 52%);-webkit-mask:none;mask:none}
+ .titel{align-content:start;justify-items:center;text-align:center;padding:clamp(80px,11vh,120px) 0 0}
+ .titel .in{display:grid;justify-items:center}
+ h1 img{width:min(84vw,430px,50vh);margin:0}.titel p{margin:12px 0 20px;font-size:clamp(17px,2.4vw,20px)}.titel .row{justify-content:center}
+}
+@media(max-width:480px){.titel .btn{padding-inline:18px;font-size:16px}.titel .row{gap:10px}}
+
+.nachts{position:relative;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Crect x='166' y='571' width='3' height='3' fill='%23ffd9ec' opacity='.9'/%3E%3Crect x='205' y='401' width='3' height='3' fill='%23ffd9ec' opacity='.4'/%3E%3Crect x='498' y='84' width='2' height='2' fill='%23ffd9ec' opacity='.9'/%3E%3Crect x='435' y='52' width='2' height='2' fill='%23fff2e3' opacity='.9'/%3E%3Crect x='110' y='115' width='2' height='2' fill='%23fff2e3' opacity='.25'/%3E%3Crect x='43' y='528' width='2' height='2' fill='%23ffd9ec' opacity='.9'/%3E%3Crect x='265' y='248' width='3' height='3' fill='%23ffd9ec' opacity='.4'/%3E%3Crect x='405' y='267' width='2' height='2' fill='%23ffd9ec' opacity='.25'/%3E%3Crect x='434' y='506' width='2' height='2' fill='%23fff2e3' opacity='.4'/%3E%3Crect x='304' y='536' width='2' height='2' fill='%23ffd9ec' opacity='.25'/%3E%3Crect x='183' y='74' width='3' height='3' fill='%23e3d0ff' opacity='.9'/%3E%3Crect x='133' y='237' width='2' height='2' fill='%23ffd9ec' opacity='.4'/%3E%3Crect x='494' y='576' width='2' height='2' fill='%23e3d0ff' opacity='.25'/%3E%3Crect x='79' y='290' width='2' height='2' fill='%23e3d0ff' opacity='.6'/%3E%3Crect x='221' y='212' width='3' height='3' fill='%23ffd9ec' opacity='.25'/%3E%3Crect x='20' y='74' width='2' height='2' fill='%23e3d0ff' opacity='.4'/%3E%3Crect x='279' y='425' width='2' height='2' fill='%23fff2e3' opacity='.25'/%3E%3Crect x='460' y='259' width='2' height='2' fill='%23e3d0ff' opacity='.25'/%3E%3Crect x='65' y='51' width='2' height='2' fill='%23e3d0ff' opacity='.25'/%3E%3Crect x='184' y='292' width='2' height='2' fill='%23ffd9ec' opacity='.25'/%3E%3Crect x='381' y='547' width='2' height='2' fill='%23fff2e3' opacity='.25'/%3E%3Crect x='589' y='138' width='3' height='3' fill='%23e3d0ff' opacity='.9'/%3E%3Crect x='98' y='374' width='3' height='3' fill='%23fff2e3' opacity='.4'/%3E%3Crect x='145' y='465' width='2' height='2' fill='%23e3d0ff' opacity='.25'/%3E%3Crect x='342' y='538' width='2' height='2' fill='%23e3d0ff' opacity='.25'/%3E%3Crect x='147' y='39' width='3' height='3' fill='%23fff2e3' opacity='.4'/%3E%3Crect x='22' y='490' width='2' height='2' fill='%23ffd9ec' opacity='.25'/%3E%3Crect x='370' y='323' width='2' height='2' fill='%23fff2e3' opacity='.9'/%3E%3Crect x='38' y='25' width='3' height='3' fill='%23fff2e3' opacity='.4'/%3E%3Crect x='80' y='497' width='3' height='3' fill='%23ffd9ec' opacity='.4'/%3E%3Crect x='72' y='322' width='2' height='2' fill='%23e3d0ff' opacity='.9'/%3E%3Crect x='330' y='143' width='2' height='2' fill='%23e3d0ff' opacity='.9'/%3E%3Crect x='78' y='81' width='2' height='2' fill='%23fff2e3' opacity='.6'/%3E%3Crect x='467' y='563' width='2' height='2' fill='%23fff2e3' opacity='.4'/%3E%3Crect x='380' y='49' width='2' height='2' fill='%23e3d0ff' opacity='.25'/%3E%3Crect x='136' y='353' width='2' height='2' fill='%23fff2e3' opacity='.4'/%3E%3Crect x='364' y='90' width='3' height='3' fill='%23e3d0ff' opacity='.25'/%3E%3Crect x='488' y='83' width='2' height='2' fill='%23e3d0ff' opacity='.9'/%3E%3Crect x='431' y='34' width='2' height='2' fill='%23fff2e3' opacity='.25'/%3E%3Crect x='515' y='590' width='2' height='2' fill='%23ffd9ec' opacity='.4'/%3E%3Crect x='18' y='395' width='2' height='2' fill='%23ffd9ec' opacity='.6'/%3E%3Crect x='392' y='16' width='2' height='2' fill='%23ffd9ec' opacity='.9'/%3E%3Crect x='77' y='86' width='2' height='2' fill='%23ffd9ec' opacity='.9'/%3E%3Crect x='96' y='122' width='2' height='2' fill='%23e3d0ff' opacity='.4'/%3E%3Crect x='267' y='430' width='2' height='2' fill='%23e3d0ff' opacity='.4'/%3E%3Crect x='342' y='401' width='2' height='2' fill='%23ffd9ec' opacity='.4'/%3E%3C/svg%3E") 50% 0/600px 600px,linear-gradient(var(--nacht),#150620 35%,#1b0929 75%,#2b0f4a)}
+.mond{position:absolute;right:max(7vw,calc(50% - 560px));top:clamp(20px,2.6vw,40px);width:clamp(70px,9vw,132px);aspect-ratio:1;background:linear-gradient(#cbb5ee,#cbb5ee) 22% 30%/18% 18% no-repeat,linear-gradient(#cbb5ee,#cbb5ee) 74% 62%/26% 26% no-repeat,linear-gradient(#d8c6f4,#d8c6f4) 34% 84%/14% 14% no-repeat,#efe4ff;box-shadow:0 0 0 clamp(8px,1vw,14px) #b794f01f,0 0 0 clamp(20px,2.4vw,34px) #b794f014,0 0 90px #b794f04d}
+.was{position:relative;padding:clamp(76px,8.4vw,124px) 0 clamp(20px,3vw,50px)}
+.was h2{font-size:clamp(36px,5vw,68px);max-width:8em}.was h2+p{max-width:34em;margin-top:18px;font-size:clamp(17px,1.4vw,20px);color:#eaddf3}
+.was ul{list-style:none;margin:clamp(54px,6vw,86px) 0 0;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(50px,4.6vw,66px) 22px}
+.was li{position:relative;grid-column:span 7;min-height:clamp(250px,21vw,300px);display:grid;grid-template:"h b" auto "p b" auto "x b" 1fr/minmax(0,1fr) var(--b,42%);padding:36px 0 34px 38px;color:var(--creme)}
+.was li:nth-child(4n+2),.was li:nth-child(4n+3){grid-column:span 5;--b:46%}
+.was .fl{--e:8px;position:absolute;inset:0;background:radial-gradient(circle at 80% 46%,var(--g),#0000 56%),var(--f);transition:background .3s,filter .3s}
+.was h3{position:relative;grid-area:h;font-size:clamp(28px,2.6vw,38px);line-height:1.05}.was h3,.was li p,.was .mehr{z-index:1}.was li p{position:relative;grid-area:p;margin-top:12px;max-width:21em;padding-right:12px;font-size:17px;line-height:1.5}
+.nb{white-space:nowrap}.was .mehr{position:relative;grid-area:x;align-self:end;justify-self:start;margin-top:18px}.was a.mehr{font-weight:600;text-underline-offset:4px;padding:8px 0}
+.was img{grid-area:b;position:relative;place-self:center;width:min(118%,350px);max-width:none;height:auto;margin:-64px -4% -30px;filter:drop-shadow(0 18px 20px #0007);transition:translate .3s,filter .3s}.was li:hover img{translate:0 -8px}.was li:nth-child(4n+2) img,.was li:nth-child(4n+3) img{width:min(108%,300px);place-self:center end;margin-inline:0 -7%}
+.schalter{--e:3px;display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:0;font:800 19px/1 var(--disp);color:inherit;background:none;border:0;cursor:pointer}
+.schalter i{--e:4px;position:relative;width:76px;height:40px;background:#ffb13d;transition:background .2s}.schalter i::after{content:"";position:absolute;left:5px;top:5px;width:30px;height:30px;background:#2a0711;box-shadow:inset 0 3px #6d2030;transform:translateX(36px);transition:transform .2s}
+.aus .schalter i{background:#1b0929}.aus .schalter i::after{transform:none;background:#8f7ba8;box-shadow:inset 0 3px #b7a5cc}
+.aus .fl{filter:saturate(.35) brightness(.62)}.was .aus img{filter:brightness(.42) saturate(.35)}
+.klirr img{animation:klirr .42s}@keyframes klirr{0%{transform:rotate(-7deg) scale(.94)}45%{transform:rotate(4deg) scale(1.07)}100%{transform:none}}
+@media(min-width:901px) and (max-width:1160px){.was li p{padding-right:34px}}
+@media(max-width:900px){.was li,.was li:nth-child(n){grid-column:span 6;--b:40%;min-height:0;padding:28px 0 28px 26px;grid-template:"h b" minmax(74px,auto) "p p" auto "x x" auto/minmax(0,1fr) var(--b)}.was h3{align-self:end}.was li p,.was .mehr{margin-right:26px}.was img,.was li:nth-child(n) img{width:min(112%,210px);margin:-58px 4% -6px -4%;place-self:end center}}
+@media(max-width:700px){.was li,.was li:nth-child(n){grid-column:span 12;--b:44%}.was ul{row-gap:54px}}
+.mit{position:relative;padding:clamp(70px,9vw,130px) 0 clamp(70px,9vw,130px)}
+.mit h2,.regeln h2{font-size:clamp(36px,5vw,68px)}.mit h2{max-width:9em;font-size:clamp(36px,4.1vw,60px);margin-bottom:clamp(20px,2.6vw,36px)}
+.weg{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,4vw,64px);align-items:center}.weg ol{margin-left:-22px}
+.weg ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.schritt{--e:6px;width:100%;display:grid;grid-template-columns:52px 1fr;gap:4px 18px;padding:20px 22px 22px;text-align:left;font:inherit;color:inherit;background:#0000;border:0;cursor:pointer;transition:background .2s}
+.schritt:hover{background:#ffffff0f}.schritt[aria-pressed=true]{background:#47207a}.schritt:focus-visible{outline-offset:-4px}
+.schritt b{grid-row:1/3;width:52px;height:52px;display:grid;place-items:center;padding-bottom:6px;font:800 25px/1 var(--disp);background:#47207a;box-shadow:inset 0 -6px #2a1150,inset 0 3px #6f3fae}
+.schritt[aria-pressed=true] b{color:var(--nacht);background:var(--gelb);box-shadow:inset 0 -6px #d98a22,inset 0 3px #ffe8a0}
+.schritt strong{font:800 25px/1.15 var(--disp)}.schritt span{color:#e6d6f2}
+.weg .knoepfe{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0}
+.fenster{--e:10px;background:#2b1146;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:clamp(520px,46vw,640px)}
+.fkopf{display:flex;justify-content:space-between;gap:16px;padding:15px 26px;background:#12051d;font-weight:500;font-size:15px}.fkopf em{font-style:normal;color:#b79fd0}
+.fb{position:relative;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);overflow:hidden}.fb>div{grid-area:1/1;position:relative;min-height:0;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}.fb>.da{opacity:1;visibility:visible}
+.f0{display:grid;grid-template-rows:minmax(0,1fr) auto;background:#2b1146}.f0>p{position:relative;min-height:0;margin:0;max-width:none}.f0>p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 74%}.f0>p .dl{inset:9% auto auto 50%;translate:-50%;width:auto;height:58%;max-width:84%;object-fit:contain;filter:drop-shadow(0 10px 24px #2a115099)}
+.f0 div{position:relative;display:grid;grid-template-columns:84px 1fr auto;gap:0 18px;align-items:center;padding:0 26px 26px}.f0 div img{width:84px;height:84px;margin-top:-20px;box-shadow:0 0 0 6px #2b1146}
+.f0 b{display:block;font:800 24px/1.1 var(--disp)}.f0 span{font-size:15px;color:#dcc6ea}.f0 i{font-style:normal;font-weight:600;padding:13px 20px;background:#7d4acb;transition:transform .12s,background .12s}.f0.klick i{transform:scale(.94);background:#ffcf4a;color:var(--nacht)}
+.f1{grid-template-rows:1fr;gap:22px;padding:26px 26px 30px}.tk{align-self:start;color:#dcc6ea}.tk b{display:block;font:800 clamp(24px,2.1vw,30px)/1.2 var(--disp);color:var(--creme)}.fb>.f1{display:grid}.nr{display:flex;gap:15px;align-items:flex-start;transition:opacity .25s,transform .25s}.nr img{width:52px;height:52px;flex:none}.nr b{display:block;font-weight:600}.nr p{font-size:18px;line-height:1.45;overflow-wrap:anywhere}
+.spielt .nr:not(.an){opacity:0;transform:translateY(10px)}.nr .ok{color:#ffe08a;font-weight:600}
+.f2>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 72%}.f2 .tag{position:absolute;padding:4px 12px 6px;background:#1b0929cc;font:800 19px/1.2 var(--disp);white-space:nowrap;translate:-50% -100%}
+.f2 ul{position:absolute;left:0;bottom:22px;margin:0;padding:10px 20px 12px 26px;list-style:none;background:#1b0929cc;font-weight:500;font-size:16px;line-height:1.5;max-width:94%}.f2 li:first-child{color:#ffe08a}
+.probe{display:grid;grid-template-columns:1fr auto;gap:8px 12px;padding:16px 26px 24px;background:#1d0a31}.probe label{grid-column:1/3;font-weight:500;font-size:15px}
+.feld{width:100%;min-height:52px;padding:6px 16px;font:500 17px Rubik,sans-serif;color:var(--creme);background:#3c1b60;border:2px solid #8d5fc4;border-radius:0}.feld::placeholder{color:#cdb4e6}
+.probe .btn{min-height:52px;padding-inline:22px;font-size:17px}
+@media(max-width:900px){.weg{grid-template-columns:1fr}.fenster{height:auto;grid-template-rows:auto 372px auto}.weg ol{margin-inline:-14px}.weg .knoepfe{margin-left:0}}
+@media(max-width:520px){.mond{width:50px;right:5vw;top:8px}.nr img{width:44px;height:44px}.nr{gap:12px}.f0 div{grid-template-columns:64px 1fr;padding:0 18px 20px;gap:12px 14px}.f0 div img{width:64px;height:64px}.f0 i{grid-column:1/3;text-align:center}.f1{padding:18px;gap:14px}.nr p{font-size:16px}.fkopf,.probe{padding-inline:18px}.fkopf em{display:none}.schritt{padding-inline:14px;grid-template-columns:46px 1fr;gap:4px 14px}.schritt b{width:46px;height:46px}.schritt strong{font-size:22px}}
+
+.regeln{position:relative;padding:clamp(20px,3vw,40px) 0 clamp(110px,13vw,190px)}
+.rkopf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 40px}.rkopf a{font-weight:600;text-underline-offset:4px}
+.regeln ul{list-style:none;margin:clamp(20px,3vw,44px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px clamp(24px,5vw,80px)}
+.regeln li{display:grid;grid-template-rows:auto auto 1fr}
+.ding{position:relative;display:grid;place-items:center;padding:10px 0 34px}
+.ding::before{content:"";position:absolute;inset:4% 2% 14%;background:radial-gradient(closest-side,var(--c),#0000);opacity:.5}
+.ding::after{content:"";position:absolute;bottom:16px;width:44%;height:12px;background:radial-gradient(closest-side,#0009,#0000)}
+.ding img{position:relative;width:min(100%,250px);height:auto;animation:schweb 5s ease-in-out infinite alternate;animation-delay:var(--d);transition:scale .25s}.regeln li:hover img{scale:1.07}
+@keyframes schweb{from{transform:translateY(5px)}to{transform:translateY(-9px)}}
+.regeln h3{font-size:clamp(21px,2vw,26px);line-height:1.15;color:var(--gelb)}.regeln li p{margin-top:10px;font-size:16px;color:#eaddf3}
+@media(max-width:700px){.regeln ul{grid-template-columns:1fr;gap:26px}.regeln li{grid-template:"d h" auto "d p" 1fr/124px 1fr;gap:0 18px;align-items:end}.ding{grid-area:d;padding:0 0 12px}.ding::after{bottom:2px}.regeln li p{align-self:start;margin-top:6px}}
+
+.vip{position:relative;height:106vh;height:106svh;min-height:760px;max-height:1300px;overflow:hidden;background:#2b0f4a}
+.vip>canvas,.vip>picture img{position:absolute;inset:0;width:100%;height:100%}.vip>picture img{object-fit:cover;object-position:72% 92%}
+.vip::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#2b0f4a,#2b0f4a00 24%,#1b092900 82%,#1b0929),linear-gradient(90deg,#1b0929c4,#1b092900 54%);pointer-events:none}
+.vip .in{position:relative;z-index:3;height:100%;display:grid;align-content:center;padding-top:70px}
+.vip h2{font-size:clamp(38px,4.9vw,72px);max-width:8em;text-shadow:0 2px 30px #1b092999}.vip p{max-width:25em;margin-top:18px;font-weight:500;font-size:18px;text-shadow:0 1px 16px #1b0929}.vip p+p{margin-top:10px}
+.vip .btn{justify-self:start;margin-top:26px}.vip small{display:block;margin-top:14px;font-size:15px;text-shadow:0 1px 12px #1b0929}
+.vname{display:grid;gap:8px;margin-top:30px;max-width:330px}.vname label{font-weight:500;font-size:15px;text-shadow:0 1px 12px #1b0929}.vname .feld{background:#2b1146e6}
+.schild{--e:4px;position:absolute;left:0;top:0;z-index:2;padding:8px 18px 10px;background:#1b0929e6;font:800 clamp(18px,2vw,28px)/1.2 var(--disp);white-space:nowrap;will-change:transform}
+.bunt{display:inline-block;background:linear-gradient(90deg,#ffc13f,#ffedb5 18%,#ffc13f 36%,#f2913a 68%,#ffc13f) 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:farbe 7s linear infinite}
+@keyframes farbe{to{background-position:-200% 0}}
+@media(max-aspect-ratio:23/20){
+ .vip{height:auto;min-height:max(1230px,100svh);max-height:none}.vip>picture img{object-position:50% 100%}
+ .vip::before{background:linear-gradient(#2b0f4a,#2b0f4ac4 26%,#2b0f4a00 48%,#1b092900 82%,#1b0929)}
+ .vip .in{min-height:max(1230px,100svh);align-content:space-between;padding:64px 0 46px}.vip p{font-size:17px}.vname{margin:0;max-width:none;width:min(100%,420px)}
+}
+@media(min-aspect-ratio:23/20){#mitmachen,#vip{scroll-margin-top:-84px}}
+@media(scripting:none){.schild,.vname,.probe{display:none}}
+
+.vorteile{position:relative;z-index:4;margin-top:-34px;padding-bottom:clamp(20px,3vw,50px)}
+.kiste{position:relative;padding:clamp(28px,3.4vw,50px) clamp(20px,3.4vw,50px) clamp(30px,3.6vw,54px)}
+.kiste>.vx{--e:10px;position:absolute;inset:0;background:#2a1146;box-shadow:inset 0 5px #4b2580,inset 0 -7px #170824}
+.kiste h3{position:relative;font-size:clamp(28px,3.1vw,44px);line-height:1.05}
+.kiste ul{position:relative;list-style:none;margin:clamp(24px,2.8vw,40px) 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:22px clamp(28px,4vw,60px)}
+.kiste li{display:grid;grid-template-columns:100px 1fr;gap:20px;align-items:center}
+.slot{width:100px;height:100px;display:grid;place-items:center;background:#140720;box-shadow:inset 4px 4px #0a0311,inset -4px -4px #4b2580}.slot img{width:94px;height:94px;transition:scale .2s}.kiste li:hover .slot img{scale:1.1}
+.kiste b{display:block;font:800 clamp(20px,1.7vw,24px)/1.15 var(--disp);color:var(--gelb);overflow-wrap:anywhere}.kiste li p{margin-top:6px;font-size:16px;line-height:1.45;color:#eaddf3}
+.kiste em{display:inline-block;margin-top:8px;padding:3px 10px 4px;font-style:normal;font-weight:500;font-size:14px;background:#7a1a2c;color:#ffe3d6}
+.kiste .mehr2{display:flex;flex-wrap:wrap;gap:10px 22px}.kiste .mehr2 p{margin:0;flex:1 1 200px;font-size:17px}
+@media(max-width:820px){.vorteile{margin-top:0}.kiste ul{grid-template-columns:1fr;gap:18px}.kiste li{grid-template-columns:84px 1fr;gap:16px}.slot{width:84px;height:84px}.slot img{width:80px;height:80px}.kiste .mehr2{margin-top:10px}}
+
+.ende{--t:1;position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(#1b0929,#1f0434 42%);text-align:center;padding-top:clamp(110px,11vw,180px)}
+.ende::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#1b0929,#3b0d55 20%,#5f1170 42%,#6b1472);opacity:var(--t);transition:opacity .4s linear}
+.ende .in{position:relative;z-index:1;display:grid;justify-items:center}
+.ende h2{font-size:clamp(44px,8vw,118px);line-height:.98;max-width:8em;text-shadow:0 4px 50px #1b092980}.ende p{text-wrap:balance;margin:20px 0 26px;font-weight:500;font-size:clamp(18px,1.5vw,21px);max-width:30em}
+.dorf{position:relative;height:clamp(420px,52vw,1000px);margin-top:clamp(-170px,-9vw,-50px);-webkit-mask:linear-gradient(#0000,#000 26%);mask:linear-gradient(#0000,#000 26%)}.dorf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 100%}.dorf img+img{opacity:var(--t);transition:opacity .4s linear}
+footer{padding:20px 0 44px;font-size:15px}
+footer .in{display:grid;grid-template-columns:auto 1fr;gap:18px 60px;align-items:start}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 26px}footer nav a{padding:10px 0}footer div div{color:#cdb4e6;display:grid;gap:4px;padding-top:10px}
+@media(max-width:820px){footer .in{grid-template-columns:1fr}}
+#hinweis{position:fixed;left:50%;bottom:24px;translate:-50% 0;width:max-content;max-width:calc(100vw - 32px);background:var(--creme);color:var(--nacht);padding:15px 24px;font-weight:600;z-index:30}
+#hinweis:empty{display:none}
+</style>
+</head>
+<body>
+
+<header class="kopf ohne" id="kopf">
+  <div class="in">
+    <a class="marke" href="#top"><img src="bild/logo-klein.webp" width="216" height="110" alt="Dawn SMP, nach oben"></a>
+    <nav id="menue" aria-label="Hauptmenü"><a href="#features">Features</a><a href="#mitmachen">Mitmachen</a><a href="#regeln">Regeln</a><a href="#vip">VIP</a></nav>
+    <a class="btn" data-link="discord" href="https://discord.gg/646FGxHU2B" target="_blank" rel="noopener">Discord</a>
+    <button class="btn zwei" id="mbtn" type="button" aria-expanded="false" aria-controls="menue">Menü</button>
+  </div>
+</header>
+
+<main>
+<section class="start" id="top">
+  <div class="kino" id="kino">
+    <div class="welt" id="welt">
+      <picture><source media="(max-aspect-ratio:23/20)" srcset="bild/tal-hoch-1.webp"><img id="b1" src="bild/tal-weit-1.webp" alt="Blockwelt vor Sonnenaufgang: Drei Spieler sitzen auf einem Steg am See, daneben ein Dorf mit leuchtenden Fenstern, gegenüber eine Windmühle"></picture>
+      <picture class="hell"><source media="(max-aspect-ratio:23/20)" srcset="bild/tal-hoch-2.webp"><img id="b2" src="bild/tal-weit-2.webp" alt=""></picture>
+      <canvas id="szene" aria-hidden="true" hidden></canvas>
+      <img class="teil" id="fluegel" src="bild/fluegel.webp" alt=""><img class="teil" id="ballon1" src="bild/ballon.webp" alt=""><img class="teil" id="ballon2" src="bild/ballon.webp" alt="">
+      <canvas id="luft" aria-hidden="true"></canvas>
+    </div>
+  </div>
+  <div class="titel"><div class="in">
+      <h1><img id="logo" src="bild/logo-dawn.webp" width="1536" height="782" alt="Dawn SMP"></h1>
+      <p>Ein Minecraft-SMP mit Quests, Skills und PvP, das du an- und ausschalten kannst.</p>
+      <div class="row"><a class="btn" data-link="discord" href="https://discord.gg/646FGxHU2B" target="_blank" rel="noopener">Discord beitreten</a><a class="btn zwei" href="#vip">VIP ansehen</a></div>
+  </div></div>
+</section>
+
+<div class="nachts">
+<i class="mond" aria-hidden="true"></i>
+<section class="was" id="features">
+  <div class="in">
+    <h2>Mach dein eigenes Ding</h2>
+    <p>Egal, ob du PvP spielst, baust, farmst oder Quests erledigst: Auf Dawn SMP ist für jeden etwas dabei.</p>
+    <ul>
+      <li id="pvp" style="--f:#5c0f1f;--g:#c9341f"><i class="fl vx"></i><h3>PvP</h3><p>Du willst kämpfen? Schalte PvP ein. Du willst deine Ruhe? Schalte es einfach aus.</p><button class="schalter mehr" id="schalter" type="button" role="switch" aria-checked="true" aria-label="PvP"><i class="vx"></i><span>PvP an</span></button><img src="bild/f-pvp.webp" width="680" height="680" loading="lazy" alt="Zwei gekreuzte Schwerter mit leuchtender Klinge"></li>
+      <li style="--f:#5e2a10;--g:#c8702a"><i class="fl vx"></i><h3>Bauen</h3><p>Bau dein eigenes Zuhause, gründe eine Base oder tob dich kreativ aus.</p><img src="bild/f-bauen.webp" width="680" height="680" loading="lazy" alt="Haus mit erleuchteten Fenstern auf einer schwebenden Insel"></li>
+      <li style="--f:#341663;--g:#7a45cf"><i class="fl vx"></i><h3>Skills</h3><p>Level verschiedene Skills wie Fishing und Hunting, und noch viele mehr.</p><img src="bild/f-skills.webp" width="680" height="680" loading="lazy" alt="Angel mit einem Fisch am Haken"></li>
+      <li style="--f:#54370c;--g:#c48a24"><i class="fl vx"></i><h3>Quests</h3><p>Es gibt jede Menge Quests mit Belohnungen. Damit kannst du dir sogar VIP gratis erspielen.</p><a class="mehr" href="#vip">Zu VIP</a><img src="bild/f-quests.webp" width="680" height="680" loading="lazy" alt="Schriftrolle mit einer Liste erledigter Quests und rotem Siegel"></li>
+      <li style="--f:#541342;--g:#b63a86"><i class="fl vx"></i><h3>Sunny Tokens</h3><p>Verdien sie mit Quests und gib sie im <span class="nb">Admin-Shop</span> aus.</p><img src="bild/f-tokens.webp" width="680" height="680" loading="lazy" alt="Goldene Münzen mit einer Sonne darauf"></li>
+      <li style="--f:#1d1a59;--g:#4a42b8"><i class="fl vx"></i><h3>Und sonst?</h3><p>Erkunde die Welt, spiel mit anderen, starte eigene Projekte oder genieß einfach das <span class="nb">SMP-Leben</span>.</p><img src="bild/f-welt.webp" width="680" height="680" loading="lazy" alt="Kleiner Planet aus Blöcken mit Meer, Land und Wolken"></li>
+    </ul>
+  </div>
+</section>
+<section class="mit" id="mitmachen">
+  <div class="in">
+    <div class="weg">
+      <div>
+        <h2>In drei Schritten auf die Whitelist</h2>
+        <ol id="schritte">
+          <li><button class="schritt vx" type="button" aria-pressed="true"><b>1</b><strong>Discord beitreten</strong><span>News, Support und die Whitelist laufen dort.</span></button></li>
+          <li><button class="schritt vx" type="button" aria-pressed="false"><b>2</b><strong>Ticket öffnen</strong><span>Schreib deinen exakten Minecraft-Namen rein.</span></button></li>
+          <li><button class="schritt vx" type="button" aria-pressed="false"><b>3</b><strong>Joinen</strong><span id="adresse">Stehst du auf der Whitelist, bekommst du die Server-Adresse im Discord.</span></button></li>
+        </ol>
+        <div class="knoepfe"><a class="btn" data-link="discord" href="https://discord.gg/646FGxHU2B" target="_blank" rel="noopener">Zum Discord</a><button class="btn zwei" id="ipkopie" type="button" hidden>Adresse kopieren</button></div>
+      </div>
+      <div class="fenster vx" id="fenster">
+        <div class="fkopf"><span id="ftitel">Einladung</span><em>Vorschau</em></div>
+        <div class="fb">
+          <div class="f0 da"><p><picture><source media="(max-aspect-ratio:23/20)" srcset="bild/tal-hoch-2.webp"><img src="bild/tal-weit-2.webp" loading="lazy" alt=""></picture><img class="dl" src="bild/logo-dawn.webp" alt=""></p><div><img src="bild/server-icon.webp" alt=""><p><b>Dawn SMP</b><span>Du wurdest eingeladen</span></p><i>Annehmen</i></div></div>
+          <div class="f1">
+            <p class="tk"><b>Whitelist-Anfrage</b>Ticket im Discord</p>
+            <div class="nr"><img src="bild/server-icon.webp" alt=""><p><b>Dawn SMP</b>Wie ist dein Minecraft-Name?</p></div>
+            <div class="nr"><img src="bild/spieler.webp" alt=""><p><b class="dein">DeinName</b><span class="dein">DeinName</span></p></div>
+            <div class="nr"><img src="bild/server-icon.webp" alt=""><p><b>Dawn SMP</b><span class="ok"><span class="dein">DeinName</span> steht jetzt auf der Whitelist.</span></p></div>
+          </div>
+          <div class="f2"><img src="bild/handeln.webp" loading="lazy" alt=""><span class="tag dein" id="ftag">DeinName</span><ul><li><span class="dein">DeinName</span> ist dem Spiel beigetreten</li><li>Willkommen auf Dawn SMP.</li></ul></div>
+        </div>
+        <form class="probe" id="probe"><label for="probename">Mit deinem Namen ansehen</label><input class="feld" id="probename" type="text" maxlength="16" autocomplete="off" spellcheck="false" placeholder="DeinName"><button class="btn" type="submit">Abspielen</button></form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="regeln" id="regeln">
+  <div class="in">
+    <div class="rkopf"><h2>Regeln</h2><p>Das komplette Regelwerk steht <a data-link="discord" href="https://discord.gg/646FGxHU2B" target="_blank" rel="noopener">im Discord</a>.</p></div>
+    <ul>
+      <li style="--c:#ff8a35;--d:0s"><div class="ding"><img src="bild/ding-truhe.webp" width="520" height="520" loading="lazy" alt="Abgeschlossene Truhe"></div><h3>Kein Griefing, kein Stehlen</h3><p>Fremde Bauten und Kisten sind tabu.</p></li>
+      <li style="--c:#9d5cf0;--d:-2s"><div class="ding"><img src="bild/ding-schild.webp" width="520" height="520" loading="lazy" alt="Schild mit Sonnenwappen"></div><h3>Keine Cheats</h3><p>X-Ray, Fly, Killaura und Dupes sind verboten.</p></li>
+      <li style="--c:#d8442f;--d:-3.5s"><div class="ding"><img src="bild/ding-buch.webp" width="520" height="520" loading="lazy" alt="Altes Buch mit Goldbeschlägen"></div><h3>Respekt</h3><p>Beleidigungen, Hass und Spam haben im Chat und im Discord nichts verloren.</p></li>
+    </ul>
+  </div>
+</section>
+</div>
+
+<section class="vip" id="vip">
+  <picture><source media="(max-aspect-ratio:23/20)" srcset="bild/vip-hoch.webp"><img id="v1" src="bild/vip-weit.webp" loading="lazy" alt="Ritter in dunkler Rüstung mit glühendem Schwert auf einem VIP-Sockel, hinter ihm geht die Sonne auf"></picture>
+  <canvas id="vszene" aria-hidden="true" hidden></canvas>
+  <canvas id="funken" aria-hidden="true"></canvas>
+  <div class="schild vx" id="schild"><span class="bunt" id="schildname">[VIP] DeinName</span></div>
+  <div class="in">
+    <div>
+      <h2>Mehr Freiheiten mit VIP</h2>
+      <p>Praktische Vorteile, die dir das Spielen leichter machen. VIP bekommst du über den Discord, auf der Website wird nichts verkauft.</p>
+      <p>Oder du erspielst es dir gratis mit Quests.</p>
+      <div><a class="btn" data-link="discord" href="https://discord.gg/646FGxHU2B" target="_blank" rel="noopener">VIP im Discord anfragen</a></div>
+      <small>Unter 18 nur mit Zustimmung der Eltern.</small>
+    </div>
+    <div class="vname"><label for="spielername">Vorschau mit deinem Namen</label><input class="feld" id="spielername" type="text" maxlength="16" autocomplete="off" spellcheck="false" placeholder="DeinName"></div>
+  </div>
+</section>
+
+<section class="vorteile" id="vorteile">
+  <div class="in"><div class="kiste"><i class="vx"></i>
+    <h3>Das ist bei VIP dabei</h3>
+    <ul>
+      <li><span class="slot"><img src="bild/v-fly.webp" width="260" height="260" loading="lazy" alt="Ausgebreitete Flügel"></span><div><b>Fly in eigenen Claims</b><p>Flieg frei herum, aber nur auf deinen eigenen Grundstücken.</p></div></li>
+      <li><span class="slot"><img src="bild/v-rename.webp" width="260" height="260" loading="lazy" alt="Namensschild"></span><div><b>/rename</b><p>Benenn deine Items um, wie du willst.</p></div></li>
+      <li><span class="slot"><img src="bild/v-homes.webp" width="260" height="260" loading="lazy" alt="Bett"></span><div><b>5 Homes mehr</b><p>Speicher zusätzliche Home-Punkte und komm jederzeit zurück.</p></div></li>
+      <li><span class="slot"><img src="bild/v-claims.webp" width="260" height="260" loading="lazy" alt="Eingezäuntes Grundstück mit Flagge"></span><div><b>100 Claims mehr</b><p>Mehr Platz für deine Builds und Projekte.</p></div></li>
+      <li><span class="slot"><img src="bild/v-rang.webp" width="260" height="260" loading="lazy" alt="Goldene Krone"></span><div><b>VIP-Rang</b><p>Ein eigener Rang zeigt auf dem Server, dass du VIP bist.</p></div></li>
+      <li><span class="slot"><img src="bild/v-tokens.webp" width="260" height="260" loading="lazy" alt="Goldene Münze mit Sonne"></span><div><b>100 Sunny Tokens</b><p>Bekommst du direkt dazu.</p></div></li>
+      <li><span class="slot"><img src="bild/v-ender.webp" width="260" height="260" loading="lazy" alt="Dunkle Truhe mit leuchtendem Schloss"></span><div><b>/enderchest</b><p>Öffne deine Enderchest per Command.</p><em>Kommt mit dem Nether</em></div></li>
+      <li class="mehr2"><p>Mehr Infos zum VIP-Rang findest du im Discord.</p><a class="btn" data-link="discord" href="https://discord.gg/646FGxHU2B" target="_blank" rel="noopener">VIP im Discord anfragen</a></li>
+    </ul>
+  </div></div>
+</section>
+
+<section class="ende" id="ende">
+  <div class="in">
+    <h2>Bereit für Tag&nbsp;eins?</h2>
+    <p>Komm in den Discord, hol dir deinen Platz auf der Whitelist und werde Teil von Dawn SMP.</p>
+    <a class="btn" data-link="discord" href="https://discord.gg/646FGxHU2B" target="_blank" rel="noopener">Discord beitreten</a>
+  </div>
+  <div class="dorf" id="dorf"><img src="bild/dorf-nacht.webp" loading="lazy" alt=""><img src="bild/dorf-morgen.webp" loading="lazy" alt="Das Dorf am Spawn vor Sonnenaufgang, in den Fenstern und an den Marktständen brennt Licht"></div>
+  <i class="kante" style="--n:var(--nacht)"></i>
+</section>
+</main>
+
+<footer>
+  <div class="in">
+    <nav aria-label="Fußzeile"><a href="#features">Features</a><a href="#mitmachen">Mitmachen</a><a href="#regeln">Regeln</a><a href="#vip">VIP</a><a data-link="discord" href="https://discord.gg/646FGxHU2B" target="_blank" rel="noopener">Discord</a></nav>
+    <div><p>Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden.</p><p>Die Bilder sind Illustrationen, keine Screenshots vom Server.</p></div>
+  </div>
+</footer>
+<div id="hinweis" class="vx" role="status"></div>
+
+<script>
+/* ===== HIER KANNST DU DEINE LINKS ÄNDERN (zwischen den Anführungszeichen) ===== */
+const LINKS = {
+  discord: "https://discord.gg/646FGxHU2B",
+  ip:      ""    // Server-Adresse. Leer lassen = "bekommst du im Discord"
+};
+/* ======================================================================= */
+</script>
+<script src="skript.js?v=ca6c9daa"></script>
+</body>
+</html>
