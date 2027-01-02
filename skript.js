@@ -7,6 +7,8 @@ const klemm=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), weich=x=>x*x*x*(x*(x*6-15)+1
 /* ===== Links, Menü, Hinweise ===== */
 let hinweisUhr;
 const sag=t=>{$('hinweis').textContent=t;clearTimeout(hinweisUhr);hinweisUhr=setTimeout(()=>$('hinweis').textContent='',3200)};
+const kopiere=(was,ja,nein)=>(navigator.clipboard?navigator.clipboard.writeText(was):Promise.reject()).then(()=>sag(ja),()=>sag(nein));
+$('von').addEventListener('click',()=>{const n=$('von').dataset.discord;kopiere(n,'Discord-Name kopiert: '+n,'Auf Discord: '+n)});
 alle('[data-link]').forEach(a=>{
   const ziel=LINKS[a.dataset.link];
   if(ziel){a.href=ziel;a.target='_blank';a.rel='noopener'}
@@ -15,7 +17,7 @@ alle('[data-link]').forEach(a=>{
 if(LINKS.ip){
   $('adresse').textContent='Stehst du auf der Whitelist, joinst du über '+LINKS.ip;
   $('ipkopie').hidden=false;
-  $('ipkopie').addEventListener('click',()=>navigator.clipboard.writeText(LINKS.ip).then(()=>sag('Adresse kopiert.'),()=>sag('Bitte von Hand kopieren: '+LINKS.ip)));
+  $('ipkopie').addEventListener('click',()=>kopiere(LINKS.ip,'Adresse kopiert.','Bitte von Hand kopieren: '+LINKS.ip));
 }
 const kopf=$('kopf'),menu=auf=>{kopf.classList.toggle('auf',auf);$('mbtn').setAttribute('aria-expanded',auf);$('mbtn').textContent=auf?'Zu':'Menü'};
 $('mbtn').addEventListener('click',()=>menu(!kopf.classList.contains('auf')));
